@@ -382,15 +382,15 @@ class GNPUB_News_Follow {
 		
 		$redirect_url 	=	admin_url('admin.php?page=gn-publisher-settings&tab=gn-features');
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_safe_redirect( $redirect_url );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'gn-publisher' ), 403 );
 		}
 
 		if ( ! isset( $_POST['gnpub_gnfollow_nonce'] ) ) {
-			wp_safe_redirect( $redirect_url );
+			wp_die( esc_html__( 'Security check failed.', 'gn-publisher' ), 403 );
 		}
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		if ( ! wp_verify_nonce( wp_unslash( $_POST['gnpub_gnfollow_nonce'] ), 'gnpub-gnfollow-settings' ) ) {
-			wp_safe_redirect( $redirect_url );
+			wp_die( esc_html__( 'Security check failed.', 'gn-publisher' ), 403 );
 		}
 		
 		$shortcode_options 		=	get_option( 'gnpub_shortcode_options', self::gnpub_gnfollow_defaults() );
@@ -416,6 +416,7 @@ class GNPUB_News_Follow {
 	   	update_option( 'gnpub_shortcode_options', $shortcode_options );
 
 	   	wp_safe_redirect( $redirect_url );
+	   	exit;
 
 	}
 }
