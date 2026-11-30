@@ -357,15 +357,15 @@ class GNPUB_Setup_Wizard {
 		$redirect_url 	=	admin_url('admin.php?page=gnpub-setup-wizard');
 		
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_safe_redirect( $redirect_url );
+			wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'gn-publisher' ), 403 );
 		}
 
 		if ( ! isset( $_POST['security'] ) ) {
-			wp_safe_redirect( $redirect_url );
+			wp_die( esc_html__( 'Security check failed.', 'gn-publisher' ), 403 );
 		}
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		if ( ! wp_verify_nonce( wp_unslash( $_POST['security'] ), 'gnpub-setup-wizard-nonce' ) ) {
-			wp_safe_redirect( $redirect_url );
+			wp_die( esc_html__( 'Security check failed.', 'gn-publisher' ), 403 );
 		}
 		
 		if ( isset( $_POST['next_step'] ) ) {
@@ -474,6 +474,7 @@ class GNPUB_Setup_Wizard {
 		}
 
 		wp_safe_redirect( $redirect_url );
+		exit;
 
 	}
 

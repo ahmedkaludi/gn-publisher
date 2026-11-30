@@ -221,9 +221,9 @@ class GNPUB_News_Follow {
 						<div id="gnpub-gnfollow-preview-wrapper">
 							<h3><?php echo esc_html__( 'Preview', 'gn-publisher' ); ?></h3>
 							<div id="gnpub-gnfollow-shortcode-wrapper" style="<?php echo esc_attr( $wrapper_style ); ?>">
-								<a href="<?php echo esc_attr( $opt_value['link'] ); ?>" target="__blank">
+								<a href="<?php echo esc_url( $opt_value['link'] ); ?>" target="__blank">
 									<div id="gnpub-gnfollow-shortcode-img-wrapper">
-										<img src="<?php echo esc_attr( $opt_value['icon_image'] ); ?>" />
+										<img src="<?php echo esc_url( $opt_value['icon_image'] ); ?>" />
 									</div>
 									<div id="gnpub-gnfollow-shortcode-text-wrapper" style="<?php echo esc_attr( $txt_wrapper_style ); ?>">
 										<div>
@@ -327,9 +327,9 @@ class GNPUB_News_Follow {
 
 		$escape_html 		=	'';
 		$escape_html 		.=	'<div id="gnpub-gnfollow-shortcode-wrapper" style="'.esc_attr( $wrapper_style ).'">';
-		$escape_html 		.=	'<a href="'.esc_attr( $opt_value['link'] ).'" target="__blank">';
+		$escape_html 		.=	'<a href="'.esc_url( $opt_value['link'] ).'" target="__blank">';
 		$escape_html 		.=	'<div id="gnpub-gnfollow-shortcode-img-wrapper">';
-		$escape_html 		.=	'<img src="' . esc_attr( $opt_value['icon_image'] ) . '" />';
+		$escape_html 		.=	'<img src="' . esc_url( $opt_value['icon_image'] ) . '" />';
 		$escape_html 		.=	'</div>'; // gnpub-gnfollow-shortcode-img-wrapper div end
 		$escape_html 		.=	'<div id="gnpub-gnfollow-shortcode-text-wrapper" style="'.esc_attr( $txt_wrapper_style ).'">'; 
 		$escape_html 		.=	'<div>'; 
@@ -401,10 +401,10 @@ class GNPUB_News_Follow {
 			$shortcode_options['gnpub_gnfollow_text_color'] 		=	sanitize_text_field( wp_unslash( $_POST['gnpub_gnfollow_text_color'] ) );	
 		}
 		if ( ! empty( $_POST['gnpub_gnfollow_redirect_link'] ) ) {
-			$shortcode_options['gnpub_gnfollow_redirect_link'] 		=	sanitize_text_field( wp_unslash( $_POST['gnpub_gnfollow_redirect_link'] ) );	
+			$shortcode_options['gnpub_gnfollow_redirect_link'] 		=	esc_url_raw( wp_unslash( $_POST['gnpub_gnfollow_redirect_link'] ) );	
 		}
 		if ( ! empty( $_POST['gnpub_gnfollow_icon_image'] ) ) {
-			$shortcode_options['gnpub_gnfollow_icon_image'] 		=	sanitize_text_field( wp_unslash( $_POST['gnpub_gnfollow_icon_image'] ) );	
+			$shortcode_options['gnpub_gnfollow_icon_image'] 		=	esc_url_raw( wp_unslash( $_POST['gnpub_gnfollow_icon_image'] ) );	
 		}
 		if ( ! empty( $_POST['gnpub_gnfollow_text_one'] ) ) {
 			$shortcode_options['gnpub_gnfollow_text_one'] 			=	sanitize_text_field( wp_unslash( $_POST['gnpub_gnfollow_text_one'] ) );	
