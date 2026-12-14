@@ -67,6 +67,9 @@ function gnpub_feed_bootstrap() {
 	GNPUB_Compat::init();
 	Gnpub_Rss_Url::on_load();
 
+	add_action( 'gnpub_daily_purge_feed', 'gnpub_purge_feed' );
+	add_action( 'init', 'gnpub_schedule_purge_feed' );
+
 	if ( is_admin() ) {
 		require_once GNPUB_PATH . 'class-gnpub-installer.php';
 		require_once GNPUB_PATH . 'class-gnpub-notices.php';
@@ -93,6 +96,12 @@ function gnpub_feed_bootstrap() {
 }
 
 gnpub_feed_bootstrap();
+
+function gnpub_schedule_purge_feed() {
+	if ( ! wp_next_scheduled( 'gnpub_daily_purge_feed' ) ) {
+		wp_schedule_event( time(), 'daily', 'gnpub_daily_purge_feed' );
+	}
+}
 
 function gnpub_load_textdomain() {
 	// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Retained for backward compatibility with custom translation loading.

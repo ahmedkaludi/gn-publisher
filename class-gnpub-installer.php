@@ -34,6 +34,10 @@ final class GNPUB_Installer {
 
 		// The rewrite rules need a soft-flush to register our custom /feed/gn route rule.
 		flush_rewrite_rules( false );
+
+		if ( ! wp_next_scheduled( 'gnpub_daily_purge_feed' ) ) {
+			wp_schedule_event( time(), 'daily', 'gnpub_daily_purge_feed' );
+		}
 	}
 
 	/**
@@ -43,6 +47,7 @@ final class GNPUB_Installer {
 	 */
 	public static function uninstall() {
 		update_option( 'gnpub_last_deactivation', current_time( 'timestamp', true ) );
+		wp_clear_scheduled_hook( 'gnpub_daily_purge_feed' );
 	}
 
 	/**

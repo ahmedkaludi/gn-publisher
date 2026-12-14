@@ -73,6 +73,7 @@ class GNPUB_Websub {
 
 			if(is_array($feed_list) && !empty($feed_list)){
 				foreach ( $feed_list as $feed_url => $query_args ) {
+				unset( $query_args['query_timestamp'] );
 				$query_args['fields'] = 'ids';
 				$query_args['posts_per_page'] = $max_posts;
 				$query_args['date_query'] = $date_query;

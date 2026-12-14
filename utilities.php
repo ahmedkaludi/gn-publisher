@@ -45,14 +45,29 @@ function gnpub_feed_list() {
  * @param \WP_Query $wp_query
  */
 function gnpub_add_feed( $feed_url, $wp_query ) {
+	$parts    = wp_parse_url( $feed_url );
+	$feed_url = strtok( $feed_url, '?' );
+	if ( ! empty( $parts['query'] ) ) {
+		wp_parse_str( $parts['query'], $qs );
+		if ( isset( $qs['feed'] ) && 1 === count( $qs ) ) {
+			$feed_url .= '?feed=' . rawurlencode( $qs['feed'] );
+		} elseif ( count( $qs ) > 0 ) {
+			return;
+		}
+	}
+
 	$feed_list = (array) get_option( 'gnpub_feed_list', array() );
+
+	if ( ! isset( $feed_list[ $feed_url ] ) && count( $feed_list ) >= 50 ) {
+		$feed_list = array_slice( $feed_list, -49, null, true );
+	}
 
 	$query = gnpub_reduce_query( $wp_query );
 	$query['query_timestamp'] = current_time( 'timestamp' );
 
-	$feed_list[$feed_url] = gnpub_reduce_query( $wp_query );
+	$feed_list[ $feed_url ] = $query;
 
-	update_option( 'gnpub_feed_list', $feed_list );
+	update_option( 'gnpub_feed_list', $feed_list, false );
 }
 
 /**
@@ -101,10 +116,10 @@ function gnpub_purge_feed() {
 	$feed_list = gnpub_feed_list();
 
 	$feed_list = array_filter( $feed_list, function( $feed_query ) use ( $month_ago ) {
-		return $feed_query['query_timestamp'] >= $month_ago;
+		return isset( $feed_query['query_timestamp'] ) && $feed_query['query_timestamp'] >= $month_ago;
 	} );
 
-	update_option( 'gnpub_feed_list', $feed_list );
+	update_option( 'gnpub_feed_list', $feed_list, false );
 }
 
 /**
